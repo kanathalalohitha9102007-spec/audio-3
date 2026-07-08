@@ -1,0 +1,20 @@
+!pip install gTTS gradio --quiet
+
+from gtts import gTTS
+import gradio as gr
+
+def text_to_speech(text):
+    tts = gTTS(text=text, lang="en")
+    tts.save("speech.mp3")
+    return "speech.mp3"
+
+# Setup the Gradio Interface
+demo = gr.Interface(
+    fn=text_to_speech,
+    inputs=gr.Textbox(label="Input Text"),
+    outputs=gr.Audio(type="filepath"),
+    title="Text to Speech Converter"
+)
+
+# Launch the app
+demo.launch()
